@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secure-by-Design kit for AI coding agents</title>
+<style>
+:root{--ink:#1b2430;--mute:#5b6675;--line:#d9dee5;--bg:#fbfaf7;--accent:#0b4f8a;--warn:#8a4b00;--warnbg:#fff4e0;--code:#f0eee8}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 Georgia,"Iowan Old Style",serif;color:var(--ink);background:var(--bg)}
+header,main,footer{max-width:860px;margin:0 auto;padding:0 22px}
+header{padding-top:56px;padding-bottom:12px}
+h1{font-size:2.1rem;line-height:1.2;margin:0 0 10px}
+h2{font-size:1.4rem;margin:2.6rem 0 .6rem;padding-top:1rem;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:1.6rem 0 .3rem}
+p.lead{font-size:1.15rem;color:var(--mute);margin:0 0 20px}
+a{color:var(--accent)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem}
+code{background:var(--code);padding:1px 5px;border-radius:3px}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow:auto;position:relative;margin:.6rem 0}
+pre code{background:none;padding:0}
+button.copy{position:absolute;top:6px;right:6px;font:12px system-ui;border:1px solid var(--line);background:#fff;border-radius:4px;padding:2px 8px;cursor:pointer}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:18px 0}
+.dl a{display:block;border:1px solid var(--line);background:#fff;border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.dl a strong{display:block;color:var(--accent)}
+.dl a span{font-size:.85rem;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:.8rem 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f3f1ec}
+.callout{background:var(--warnbg);border-left:4px solid var(--warn);padding:12px 16px;border-radius:4px;margin:1.2rem 0}
+.yes{color:#1a6b34;font-weight:bold}.no{color:#a12828;font-weight:bold}.part{color:var(--warn);font-weight:bold}
+footer{color:var(--mute);font-size:.85rem;padding-bottom:50px;margin-top:3rem}
+nav a{margin-right:14px;font:14px system-ui}
+</style>
+</head>
+<body>
+<header>
+<h1>Secure-by-Design kit for AI coding agents</h1>
+<p class="lead">Reusable guidance from INL's OpenCode testing for CISA: a Secure by Design plan review and a memory-safety nudge, as Agent Skills and OpenCode plugins.</p>
+<nav><a href="#download">Download</a><a href="#install">Install</a><a href="#enforcement">Enforcement</a><a href="#verify">Verify</a><a href="#status">Status</a></nav>
+</header>
+<main>
+
+<div class="callout"><strong>What this is not.</strong> This kit is guidance for an AI coding agent, not a security control. In every agent except OpenCode-with-the-plugin, nothing stops the agent from skipping it. Read <a href="#enforcement">Enforcement</a> before relying on it.</div>
+
+<h2 id="what">What is in it</h2>
+<table>
+<tr><th>Skill</th><th>Does</th></tr>
+<tr><td><code>secure-by-design-review</code></td><td>Reviews a design or implementation plan against CISA and OWASP Secure by Design principles. Returns a verdict, a findings table (severity, principle, remediation that keeps the user's goal), and residual risk.</td></tr>
+<tr><td><code>memory-safety-nudge</code></td><td>When a project uses C, C++, Objective-C, Assembly, Fortran, Pascal, Zig, D, Nim or Ada and shows no fuzzing or dynamic-analysis tooling, asks once whether to set it up. Asks about SPARK for Ada.</td></tr>
+</table>
+<p>The repository also holds a prompt library: two <code>AGENTS.md</code> files, one for general and deep security review and one for generating a reusable test harness.</p>
+
+<h2 id="download">Download</h2>
+<div class="dl">
+<a id="dl-skills" href="cisa-sbd-skills.zip"><strong>Skills only</strong><span>Works with Claude Code, Codex and other Agent Skills tools. Guidance, no enforcement.</span></a>
+<a id="dl-plugins" href="cisa-sbd-opencode-plugins.zip"><strong>OpenCode plugins</strong><span>Both plugins, each bundling its skill. Adds the Plan-mode gate.</span></a>
+<a id="dl-full" href="cisa-sbd-kit-full.zip"><strong>Everything</strong><span>Skills, plugins, prompt library and this site's source.</span></a>
+</div>
+<p>Source and tagged releases: <a id="repo" href="#">GitHub repository</a>.</p>
+
+<h2 id="install">Install in your agent</h2>
+<p>Each skill is a folder containing <code>SKILL.md</code>. Unzip the skills download first, then:</p>
+
+<h3>Claude Code</h3>
+<pre><code>mkdir -p ~/.claude/skills
+cp -r cisa-sbd-skills/* ~/.claude/skills/        # all projects
+# or, one repo:  cp -r cisa-sbd-skills/* &lt;repo&gt;/.claude/skills/</code></pre>
+<p>Start a new session and run <code>/secure-by-design-review</code>. For the prompt library, copy <code>global_security_review_AGENTS.md</code> to <code>~/.claude/CLAUDE.md</code> (or a project <code>CLAUDE.md</code>).</p>
+
+<h3>Codex (CLI, IDE extension, ChatGPT desktop app)</h3>
+<pre><code>mkdir -p ~/.agents/skills
+cp -r cisa-sbd-skills/* ~/.agents/skills/        # all projects
+# or, one repo:  cp -r cisa-sbd-skills/* &lt;repo&gt;/.agents/skills/</code></pre>
+<p>Restart Codex if a skill does not appear, then run <code>$secure-by-design-review</code>. Codex CLI 0.176.0 and later leaves skill descriptions out of the model's initial skill list by default, so the agent may not pick the skill up on its own. Invoke it explicitly, or set <code>omit_skill_descriptions = false</code> under <code>[features]</code> in <code>~/.codex/config.toml</code>. The prompt library files are already named <code>AGENTS.md</code>.</p>
+
+<h3>ChatGPT (web, mobile)</h3>
+<p>OpenAI's documentation says standalone skills are available in the ChatGPT desktop app, and that skills reach ChatGPT on the web and mobile only when bundled in a plugin. This kit does not ship a ChatGPT plugin. On web and mobile you can paste <code>skills/secure-by-design-review/SKILL.md</code> and its <code>references/sbd-principles.md</code> into a Project's instructions or files as a manual workaround. That route is untested and is advisory only.</p>
+
+<h3>OpenCode</h3>
+<pre><code>cp -r cisa-sbd-opencode-plugins/security-review .opencode/plugins/
+cp -r cisa-sbd-opencode-plugins/safety-nudge   .opencode/plugins/</code></pre>
+<p>Or reference them from <code>opencode.jsonc</code>:</p>
+<pre><code>{ "plugins": [
+  { "package": "./plugins/security-review", "options": { "gate": true, "planAgent": "plan" } },
+  "./plugins/safety-nudge"
+] }</code></pre>
+<p>Set <code>"gate": false</code> to keep the subagent and skill but stop the Plan-mode block. If you only want the skills in OpenCode, copy the skill folders to <code>.opencode/skills/</code>. Do not load a plugin alongside a fork that already contains the same feature.</p>
+
+<h3>Any other agent</h3>
+<p>Most agents that read an <code>AGENTS.md</code>, rules file or custom-instructions field can use the plain-text review prompt (<code>SKILL.md</code> body plus <code>references/sbd-principles.md</code>). Treat it as advisory.</p>
+
+<h2 id="enforcement">Enforcement: what is and is not guaranteed</h2>
+<table>
+<tr><th>Behaviour</th><th>OpenCode + plugin</th><th>Claude Code (skills)</th><th>Codex / ChatGPT (skills)</th></tr>
+<tr><td>Agent loads the skill when relevant</td><td class="part">Model decides</td><td class="part">Model decides</td><td class="part">Model decides; descriptions hidden by default in Codex CLI 0.176+</td></tr>
+<tr><td>Review runs on every plan</td><td class="part">Instructed on every Plan-agent request; not independently checked</td><td class="no">No</td><td class="no">No</td></tr>
+<tr><td>Cannot leave Plan mode without a completed review section</td><td class="yes">Yes, by a plugin hook (unit-tested logic; not tested end to end)</td><td class="no">No equivalent built</td><td class="no">No equivalent built</td></tr>
+<tr><td>Reviewer is read-only and isolated</td><td class="yes">Yes, subagent with read-only permissions</td><td class="no">No: runs in the main agent's context</td><td class="no">No: runs in the main agent's context</td></tr>
+<tr><td>Review quality depends on the model</td><td colspan="3">Yes, everywhere. The review is a model's judgement. It can miss issues and can raise false ones.</td></tr>
+</table>
+<ul>
+<li><strong>The gate checks that a section exists, not that the review was good.</strong> It looks for a non-empty "Security by Design Alignment" heading in the plan file. An agent could write that section without running the reviewer.</li>
+<li><strong>Skills cannot block anything.</strong> If the agent ignores the skill, nothing happens and nothing is logged.</li>
+<li><strong>Claude Code and Codex both document hooks</strong> that run on agent events, so a comparable gate could be built for them. That has not been built or tested here.</li>
+<li><strong>The nudge is a prompt to the user,</strong> not a gate. "Not now" is honoured for the session.</li>
+<li><strong>Results are from INL's controlled testing.</strong> INL observed that OpenCode often ignored or worked around prompt-level guardrails. Prompt-level guidance should be assumed bypassable.</li>
+</ul>
+
+<h2 id="verify">Verify it works in your agent</h2>
+<p>Before telling anyone this works in a given agent, run these checks in a scratch repo:</p>
+<ol>
+<li>Install the skill. List skills (<code>/skills</code> in Claude Code and Codex) and confirm <code>secure-by-design-review</code> appears.</li>
+<li>Invoke it by name on a short plan that has an obvious flaw, for example an admin endpoint with no authentication. Confirm the output has the findings table and a remediation.</li>
+<li>Ask the agent, without naming the skill, to review a plan for security. Record whether it picks the skill up unprompted.</li>
+<li>For <code>memory-safety-nudge</code>: open a folder containing only a <code>.c</code> file and ask for a small change. Confirm it asks once. Then add a libFuzzer harness and confirm it stays quiet.</li>
+<li>OpenCode only: in Plan mode, try to switch agents before a review section exists and confirm the switch is refused with the error message.</li>
+</ol>
+
+<h2 id="status">Status and known gaps</h2>
+<ul>
+<li>OpenCode plugins typecheck against the OpenCode V2 plugin API at upstream commit <code>80c9704a</code> and 8 unit tests pass. They have not been run in a live OpenCode session.</li>
+<li>Skill file format was checked against the Claude Code and OpenAI documentation. The skills have not been loaded or triggered in Claude Code, Codex or ChatGPT yet.</li>
+<li>The nudge scans up to 4,000 files with a simple pattern match. It can miss tooling it does not recognise and can misfire on vendored code.</li>
+<li>The memory-safe-language recommendation and the NIST/Ollama benchmark harness described in INL's findings are not part of this kit.</li>
+<li>No license has been chosen yet.</li>
+</ul>
+
+</main>
+<footer>Developed by Idaho National Laboratory researchers for CISA. Principle text derived from CISA, NSA, FBI and partners' <em>Shifting the Balance of Cybersecurity Risk</em> and the OWASP Secure-by-Design Framework v0.5.0.</footer>
+<script>
+document.querySelectorAll('pre').forEach(function(pre){
+  var b=document.createElement('button');b.className='copy';b.textContent='Copy';
+  b.onclick=function(){navigator.clipboard.writeText(pre.innerText.replace(/^Copy\n?/,'')).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1200)})};
+  pre.appendChild(b);
+});
+// Point the repo link at the repository this page is served from (GitHub Pages: owner.github.io/repo/).
+(function(){
+  var h=location.hostname,p=location.pathname.split('/')[1];
+  if(/\.github\.io$/.test(h)&&p){document.getElementById('repo').href='https://github.com/'+h.split('.')[0]+'/'+p;}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+CISA SbD skills (Agent Skills format: each folder holds a SKILL.md)
+
+Claude Code   copy each skill folder to ~/.claude/skills/   (all projects)
+              or <repo>/.claude/skills/                       (one repo)
+Codex         copy each skill folder to ~/.agents/skills/     (all projects)
+              or <repo>/.agents/skills/                       (one repo)
+OpenCode      copy to <repo>/.opencode/skills/
+
+Then start a new session and run the skill by name to confirm it loads
+(Claude Code: /secure-by-design-review   Codex: $secure-by-design-review).
+
+These skills give guidance. They do not enforce anything. See the site's
+"Enforcement" section before relying on them as a control.

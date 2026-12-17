@@ -1,0 +1,11 @@
+{
+  "name": "@cisa/opencode-plugin-safety-nudge",
+  "version": "0.1.0",
+  "description": "Nudges to add fuzzing/dynamic analysis (and SPARK for Ada) on memory-unsafe projects",
+  "type": "module",
+  "license": "MIT",
+  "exports": { ".": "./index.ts", "./server": "./index.ts" },
+  "files": ["index.ts", "skills"],
+  "peerDependencies": { "@opencode/plugin": "^2.0.27 || ^0.0.0-dev", "effect": "^4.0.0" },
+  "devDependencies": { "@opencode/plugin": "latest", "effect": "^4.0.0", "typescript": "^5.6.0" }
+}
