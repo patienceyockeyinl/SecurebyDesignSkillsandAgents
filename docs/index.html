@@ -5,41 +5,61 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Secure-by-Design kit for AI coding agents</title>
 <style>
-:root{--ink:#1b2430;--mute:#5b6675;--line:#d9dee5;--bg:#fbfaf7;--accent:#0b4f8a;--warn:#8a4b00;--warnbg:#fff4e0;--code:#f0eee8}
+:root{--navy:#162e51;--blue:#005288;--blue-d:#003b63;--blue-l:#e7f2f8;--red:#d83933;--gold:#face00;--ink:#1b1b1b;--mute:#565c65;--line:#dfe1e2;--bg:#fff;--gray:#f0f0f0;--code:#f4f4f4;--warn:#7a4a00;--warnbg:#fef0cb}
 *{box-sizing:border-box}
-body{margin:0;font:17px/1.6 Georgia,"Iowan Old Style",serif;color:var(--ink);background:var(--bg)}
-header,main,footer{max-width:860px;margin:0 auto;padding:0 22px}
-header{padding-top:56px;padding-bottom:12px}
-h1{font-size:2.1rem;line-height:1.2;margin:0 0 10px}
-h2{font-size:1.4rem;margin:2.6rem 0 .6rem;padding-top:1rem;border-top:1px solid var(--line)}
-h3{font-size:1.05rem;margin:1.6rem 0 .3rem}
-p.lead{font-size:1.15rem;color:var(--mute);margin:0 0 20px}
-a{color:var(--accent)}
-code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem}
+body{margin:0;font:17px/1.6 "Public Sans","Source Sans Pro","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.govbanner{background:var(--gray);font-size:.8rem;padding:5px 0;color:var(--ink)}
+.topbar{background:var(--navy);border-bottom:4px solid var(--gold)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:14px;padding-bottom:14px}
+.brand{color:#fff;font-weight:700;font-size:1.15rem;letter-spacing:.01em}
+.brand small{display:block;font-weight:400;font-size:.75rem;opacity:.8}
+nav a{color:#fff;text-decoration:none;font-size:.92rem;font-weight:600;margin-left:18px;padding:4px 0;border-bottom:3px solid transparent}
+nav a:hover{border-bottom-color:var(--gold)}
+.hero{background:var(--blue);color:#fff;padding:44px 0 40px}
+.hero h1{font-size:2.2rem;line-height:1.2;margin:0 0 12px;max-width:760px}
+.hero p{font-size:1.15rem;max-width:720px;margin:0 0 20px;color:#e7f2f8}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none;padding:11px 22px;border-radius:4px;margin-right:10px}
+.btn.alt{background:transparent;color:#fff;border:2px solid #fff;padding:9px 20px}
+main{padding-bottom:20px}
+h2{font-size:1.55rem;color:var(--navy);margin:2.6rem 0 .7rem;padding-top:1.1rem;border-top:4px solid var(--blue)}
+h3{font-size:1.1rem;color:var(--blue-d);margin:1.6rem 0 .3rem}
+a{color:var(--blue)}a:hover{color:var(--blue-d)}
+code,pre{font-family:"Roboto Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.86rem}
 code{background:var(--code);padding:1px 5px;border-radius:3px}
-pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow:auto;position:relative;margin:.6rem 0}
+pre{background:var(--code);border:1px solid var(--line);padding:12px 14px;border-radius:4px;overflow:auto;position:relative;margin:.6rem 0}
 pre code{background:none;padding:0}
-button.copy{position:absolute;top:6px;right:6px;font:12px system-ui;border:1px solid var(--line);background:#fff;border-radius:4px;padding:2px 8px;cursor:pointer}
-.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:18px 0}
-.dl a{display:block;border:1px solid var(--line);background:#fff;border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--ink)}
-.dl a strong{display:block;color:var(--accent)}
-.dl a span{font-size:.85rem;color:var(--mute)}
+button.copy{position:absolute;top:6px;right:6px;font:12px "Public Sans",Arial,sans-serif;border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:3px;padding:2px 8px;cursor:pointer}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:18px 0}
+.dl a{display:block;border:1px solid var(--line);border-top:6px solid var(--blue);background:#fff;padding:16px 18px;text-decoration:none;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.dl a:hover{border-top-color:var(--red)}
+.dl a strong{display:block;color:var(--blue);font-size:1.05rem;margin-bottom:4px}
+.dl a span{font-size:.88rem;color:var(--mute)}
 table{border-collapse:collapse;width:100%;font-size:.93rem;margin:.8rem 0}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:#f3f1ec}
-.callout{background:var(--warnbg);border-left:4px solid var(--warn);padding:12px 16px;border-radius:4px;margin:1.2rem 0}
-.yes{color:#1a6b34;font-weight:bold}.no{color:#a12828;font-weight:bold}.part{color:var(--warn);font-weight:bold}
-footer{color:var(--mute);font-size:.85rem;padding-bottom:50px;margin-top:3rem}
-nav a{margin-right:14px;font:14px system-ui}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff}
+tr:nth-child(even) td{background:#fafafa}
+.callout{background:var(--warnbg);border-left:8px solid var(--gold);padding:14px 18px;margin:1.4rem 0}
+.notice{background:var(--blue-l);border-left:8px solid var(--blue);padding:12px 18px;margin:1.2rem 0;font-size:.92rem}
+.yes{color:#216e1f;font-weight:700}.no{color:#b50909;font-weight:700}.part{color:var(--warn);font-weight:700}
+footer{background:var(--navy);color:#dfe1e2;font-size:.86rem;padding:28px 0 36px;margin-top:3rem;border-top:4px solid var(--gold)}
+footer a{color:#fff}
+@media(max-width:600px){.hero h1{font-size:1.7rem}nav a{margin-left:10px}}
 </style>
 </head>
 <body>
-<header>
-<h1>Secure-by-Design kit for AI coding agents</h1>
-<p class="lead">Reusable guidance from INL's OpenCode testing for CISA: a Secure by Design plan review and a memory-safety nudge, as Agent Skills and OpenCode plugins.</p>
+<div class="govbanner"><div class="wrap">Unofficial project site. This is not an official CISA website.</div></div>
+<div class="topbar"><div class="wrap">
+<div class="brand">Secure by Design Kit<small>AI coding agents &middot; developed by INL for CISA</small></div>
 <nav><a href="#download">Download</a><a href="#install">Install</a><a href="#enforcement">Enforcement</a><a href="#verify">Verify</a><a href="#status">Status</a></nav>
-</header>
-<main>
+</div></div>
+<div class="hero"><div class="wrap">
+<h1>Secure-by-Design guidance for AI coding agents</h1>
+<p>Reusable guidance from INL's OpenCode testing for CISA: a Secure by Design plan review and a memory-safety nudge, packaged as Agent Skills and OpenCode plugins.</p>
+<a class="btn" href="#download">Download the kit</a><a class="btn alt" href="#enforcement">Read the caveats</a>
+</div></div>
+<main class="wrap">
+<div class="notice"><strong>Status:</strong> research prototype. Not reviewed or endorsed by CISA. Do not treat as an official CISA product or publication.</div>
 
 <div class="callout"><strong>What this is not.</strong> This kit is guidance for an AI coding agent, not a security control. In every agent except OpenCode-with-the-plugin, nothing stops the agent from skipping it. Read <a href="#enforcement">Enforcement</a> before relying on it.</div>
 
@@ -127,7 +147,7 @@ cp -r cisa-sbd-opencode-plugins/safety-nudge   .opencode/plugins/</code></pre>
 </ul>
 
 </main>
-<footer>Developed by Idaho National Laboratory researchers for CISA. Principle text derived from CISA, NSA, FBI and partners' <em>Shifting the Balance of Cybersecurity Risk</em> and the OWASP Secure-by-Design Framework v0.5.0.</footer>
+<footer><div class="wrap">Developed by Idaho National Laboratory researchers for CISA. Principle text derived from CISA, NSA, FBI and partners' <em>Shifting the Balance of Cybersecurity Risk</em> and the OWASP Secure-by-Design Framework v0.5.0.<br><br>This site is not operated by CISA and does not use CISA logos or seals. Official CISA information is at <a href="https://www.cisa.gov">cisa.gov</a>.</div></footer>
 <script>
 document.querySelectorAll('pre').forEach(function(pre){
   var b=document.createElement('button');b.className='copy';b.textContent='Copy';
